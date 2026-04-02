@@ -2,20 +2,25 @@ import pytest
 from bun import Bun
 from ingredient import Ingredient
 from burger import Burger
+from database import Database
 import pytest
 from unittest.mock import Mock
 
 @pytest.fixture
 def bun():
-    return Bun("Краторная булка N-200i", 1255.0)
+    return Bun("black bun", 100)
 
 @pytest.fixture
 def ingredient():
-    return Ingredient("Биокотлета из марсианской Магнолии", "Начинки", 424)
+    return Ingredient("SAUCE", "hot sauce", 100)
 
 @pytest.fixture
 def burger():
     return Burger()
+
+@pytest.fixture
+def database():
+    return Database()
 
 @pytest.fixture
 def mock_bun():
