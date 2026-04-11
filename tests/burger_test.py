@@ -51,7 +51,10 @@ class TestBurger:
         burger.set_buns(mock_bun)
         burger.add_ingredient(mock_ingredient)
         receipt = burger.get_receipt()
-        assert "dinosaur" in receipt
-        assert "white bun" in receipt
-        assert "filling" in receipt
-        assert expected_price in receipt
+        expected_receipt = (
+        "(==== white bun ====)\n"
+        "= filling dinosaur =\n"
+        "(==== white bun ====)\n\n"
+        f"Price: {expected_price}"
+    )
+        assert receipt == expected_receipt
